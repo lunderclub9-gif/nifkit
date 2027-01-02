@@ -130,7 +130,7 @@ export default async function Home({ params }: P) {
 
       <StartFromTask locale={locale} title={m.ui.startTaskTitle} sub={m.ui.startTaskSub} tasks={m.ui.tasks as Record<string, string>} toolName={(slug) => toolMsg(m, slug).name} />
 
-      <AdSlot placement="home-inline" code={process.env.NEXT_PUBLIC_ADSTERRA_HOME_CODE} minHeight={260} />
+      <AdSlot locale={locale} placement="home-inline" code={process.env.NEXT_PUBLIC_ADSTERRA_HOME_CODE} minHeight={260} />
 
       <section className="pt-14" aria-labelledby="browse-cats">
         <h2 id="browse-cats" className="mb-4 text-lg font-semibold text-text-primary">

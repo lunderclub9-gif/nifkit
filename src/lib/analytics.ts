@@ -52,13 +52,13 @@ export function track(event: string, props?: Props) {
 /** The tool slug of the current page, or undefined. Lets shared buttons tag events without props. */
 export function currentTool(): string | undefined {
   const seg = location.pathname.split("/")[2];
-  return seg && !["c", "t", "settings", "privacy", "contact", "start", "bookmarks", "offline", "sitemap"].includes(seg) ? seg : undefined;
+  return seg && !["c", "t", "settings", "privacy", "contact", "sponsor", "start", "bookmarks", "offline", "sitemap"].includes(seg) ? seg : undefined;
 }
 
 export function startAnalytics(locale: string) {
   if (started || !analyticsAllowed() || (!GTM_ID && !MIXPANEL_TOKEN)) return;
   started = true;
-  // GTM, standard bootstrap. Ads storage stays denied: Lunder Tools currently displays no ads.
+  // GTM, standard bootstrap. Keep Google advertising storage denied by default; Adsterra slots are configured separately.
   const w = window as Window & { gtag?: (...a: unknown[]) => void };
   w.dataLayer = w.dataLayer || [];
   w.gtag = function gtag() {

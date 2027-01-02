@@ -250,7 +250,7 @@ export default async function ToolPage({ params }: P) {
         <ToolLoader slug={tool} t={tm.t ?? {}} c={m.common} />
       </div>
       <HandoffReceiver slug={tool} />
-      {!workspace && <AdSlot placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} minHeight={260} />}
+      {!workspace && <AdSlot locale={locale} placement="tool-below" code={process.env.NEXT_PUBLIC_ADSTERRA_TOOL_CODE} minHeight={260} />}
 
       <div className="zen-hide mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

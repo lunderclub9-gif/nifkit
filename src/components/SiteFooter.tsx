@@ -39,6 +39,7 @@ export default function SiteFooter({ locale, m }: { locale: Locale; m: Messages 
     { href: `/${locale}/bookmarks/`, label: ui.bmTitle },
     { href: `/${locale}/settings/`, label: ui.settings },
     { href: `/${locale}/contact/`, label: ui.contact },
+    { href: `/${locale}/sponsor/`, label: locale === "ar" ? "كن شريكاً" : locale === "fr" ? "Devenir partenaire" : "Partner with us" },
     { href: `/${locale}/privacy/`, label: ui.privacy },
     { href: `/${locale}/sitemap/`, label: ui.sitemap },
   ];

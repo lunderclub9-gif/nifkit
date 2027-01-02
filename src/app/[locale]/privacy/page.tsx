@@ -5,6 +5,7 @@ import { seo } from "@/lib/seo";
 import { Mail, ShieldCheck } from "@/components/icons";
 import { mailLink } from "@/lib/mail";
 import { StorageStatus, OfflineStatus, BrowserCaps } from "@/components/PrivacyLive";
+import { AdConsentManager } from "@/components/AdConsent";
 
 type P = { params: Promise<{ locale: string }> };
 
@@ -89,6 +90,7 @@ export default async function PrivacyPage({ params }: P) {
           ))}
         </ul>
         <P_>{u.privNetNote}</P_>
+        <AdConsentManager locale={locale} />
       </Section>
 
       <Section id="storage" title={u.privStoreH}>

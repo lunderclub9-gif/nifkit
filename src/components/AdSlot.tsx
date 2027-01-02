@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AD_CONSENT_EVENT, hasAdConsent } from "@/lib/ad-consent";
 
 type AdSlotProps = {
+  locale: string;
   /** Placement key used for reporting and future slot configuration. */
   placement: "home-inline" | "category-inline" | "tool-below";
   /** Exact display/native-banner snippet copied from the approved Adsterra publisher dashboard. */
@@ -19,13 +21,25 @@ type AdSlotProps = {
  * Adsterra's own scripts are loaded in the slot so the provider can render its unit
  * normally. data-cfasync=false is added to protect them from Cloudflare Rocket Loader.
  */
-export default function AdSlot({ placement, code, minHeight }: AdSlotProps) {
+export default function AdSlot({ locale, placement, code, minHeight }: AdSlotProps) {
+  const label = locale === "ar" ? "إعلان" : locale === "fr" ? "Publicité" : "Advertisement";
   const mountRef = useRef<HTMLDivElement>(null);
   const snippet = code?.trim() ?? "";
+  const [allowed, setAllowed] = useState(false);
+
+  useEffect(() => {
+    const update = () => setAllowed(hasAdConsent());
+    update();
+    window.addEventListener(AD_CONSENT_EVENT, update);
+    return () => window.removeEventListener(AD_CONSENT_EVENT, update);
+  }, []);
 
   useEffect(() => {
     const mount = mountRef.current;
-    if (!mount || !snippet) return;
+    if (!mount || !snippet || !allowed) {
+      mount?.replaceChildren();
+      return;
+    }
 
     // Never allow a third-party snippet to use document.write against the host page.
     if (/\bdocument\s*\.\s*write(?:ln)?\s*\(/i.test(snippet)) {
@@ -50,21 +64,24 @@ export default function AdSlot({ placement, code, minHeight }: AdSlotProps) {
 
     mount.replaceChildren(template.content);
     return () => mount.replaceChildren();
-  }, [snippet]);
+  }, [snippet, allowed]);
 
-  if (!snippet) return null;
+  if (!snippet || !allowed) return null;
 
   return (
     <aside
-      aria-label="Advertisement"
+      aria-label={label}
       data-ad-placement={placement}
       className="zen-hide my-8 flex w-full justify-center"
     >
-      <div
-        ref={mountRef}
-        className="w-full max-w-full [&_iframe]:max-w-full [&_img]:h-auto [&_img]:max-w-full"
-        style={{ minHeight }}
-      />
+      <div className="w-full max-w-4xl">
+        <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-text-muted">{label}</span>
+        <div
+          ref={mountRef}
+          className="w-full max-w-full [&_iframe]:max-w-full [&_img]:h-auto [&_img]:max-w-full"
+          style={{ minHeight }}
+        />
+      </div>
     </aside>
   );
 }

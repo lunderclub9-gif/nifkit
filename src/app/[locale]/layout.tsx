@@ -1,4 +1,5 @@
 import Analytics from "@/components/Analytics";
+import AdConsent from "@/components/AdConsent";
 import KeyPageBoundary from "@/components/KeyPageBoundary";
 import IconStyleSync from "@/components/IconStyleSync";
 import FavDelegate from "@/components/FavDelegate";
@@ -46,6 +47,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-dvh">
+        <AdConsent locale={locale} />
         <UiProvider ui={{ addFavourite: m.ui.addFavourite, removeFavourite: m.ui.removeFavourite, web: m.tags.web, cloud: m.tags.cloud, paid: m.tags.paid, deviceOnly: m.ui.deviceOnly, deviceBest: m.ui.deviceBest }}>
         <PickerUiProvider locale={locale} strings={m.ui.picker}>
         <Header locale={locale} ui={m.ui} />

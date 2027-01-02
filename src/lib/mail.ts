@@ -1,4 +1,4 @@
-// Contact links fall back to the site's contact page until a verified support address is configured.
+// Contact links use the configured public address; the contact page remains the fallback when no address is set.
 import { SITE } from "./site";
 
 export const mailAddress = (): string | null => {

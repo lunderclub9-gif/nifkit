@@ -6,7 +6,7 @@ import { SITE } from "./site";
  * Site pages that scripts/gen-og.mjs does not draw a card for; they share the home card. gen-og draws only home,
  * categories (c-*), tags (t-*) and tools. Remove a page here once gen-og draws its own card.
  */
-const OG_HOME_PAGES = new Set(["start", "settings", "privacy", "sitemap", "bookmarks", "contact", "offline"]);
+const OG_HOME_PAGES = new Set(["start", "settings", "privacy", "sitemap", "bookmarks", "contact", "sponsor", "offline"]);
 
 /** Social preview image for a page path (built by scripts/gen-og.mjs into public/og/). */
 export function ogImage(path: string) {

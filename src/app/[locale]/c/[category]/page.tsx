@@ -132,7 +132,7 @@ export default async function CategoryPage({ params }: P) {
         </div>
       </section>
 
-      <AdSlot placement="category-inline" code={process.env.NEXT_PUBLIC_ADSTERRA_CATEGORY_CODE} minHeight={260} />
+      <AdSlot locale={locale} placement="category-inline" code={process.env.NEXT_PUBLIC_ADSTERRA_CATEGORY_CODE} minHeight={260} />
 
       <section className="pt-10" aria-labelledby="all-tools">
         <h2 id="all-tools" className="mb-1 text-base font-semibold text-text-primary">
